@@ -1,0 +1,352 @@
+/* =========================================================================
+ *  SAYA — A UNIVERSE MADE JUST FOR YOU
+ *  Mobile-First Responsive Refinements
+ * ========================================================================= */
+
+/* Large Tablets & Compact Laptops */
+@media (max-width: 1080px) {
+  .chapter-rail {
+    display: none;
+  }
+
+  .polaroid-wall,
+  .album-wall.view-editorial,
+  .album-wall.view-scrapbook,
+  .video-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .album-wall.view-masonry {
+    column-count: 2;
+  }
+}
+
+/* Tablets & Mobile Nav Switch */
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-only {
+    display: grid;
+  }
+
+  .nav-pill {
+    padding: 7px 10px 7px 16px;
+  }
+
+  .reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Timeline collapses cleanly to a single left spine */
+  .timeline-spine {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 52px;
+    padding-right: 0;
+    text-align: left;
+  }
+
+  .timeline-node,
+  .timeline-item:nth-child(even) .timeline-node {
+    left: 11px;
+    right: auto;
+  }
+
+  .tl-top,
+  .timeline-item:nth-child(even) .tl-top {
+    justify-content: flex-start;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .chapter {
+    padding: 4.5rem 0;
+  }
+
+  .chapter-hero {
+    min-height: 100svh;
+    padding-top: calc(74px + env(safe-area-inset-top));
+    padding-bottom: 112px;
+  }
+
+  .hero-heart-stage {
+    width: 186px;
+    height: 174px;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-heading {
+    font-size: clamp(1.82rem, 8vw, 2.55rem);
+    padding: 0 6px;
+  }
+
+  .hero-subheading {
+    margin-top: 0.75rem;
+    font-size: 0.96rem;
+  }
+
+  .hero-nepali {
+    margin-top: 0.65rem;
+    font-size: 0.95rem;
+  }
+
+  .moment-pill {
+    margin-top: 0.95rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.15rem;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 264px;
+    gap: 0.65rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost {
+    width: 100%;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  /* Cake scaling cleanly for small phone screens */
+  .cake-scene {
+    height: 318px;
+  }
+
+  .cake-3d {
+    transform: scale(0.84) rotateX(var(--cake-rx, 6deg)) rotateY(var(--cake-ry, 0deg));
+    transform-origin: center top;
+    margin-top: 22px;
+  }
+
+  .cake-controls {
+    flex-direction: column;
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .album-wall.view-editorial,
+  .album-wall.view-scrapbook,
+  .video-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .album-wall.view-editorial .album-card.is-landscape {
+    grid-column: span 1;
+  }
+
+  .album-wall.view-masonry {
+    column-count: 1;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .album-segmented {
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+  }
+
+  .seg-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  /* Polaroids single column with gentle editorial framing */
+  .polaroid-wall {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .polaroid-card {
+    --rot: 0deg !important;
+  }
+
+  .polaroid-card:nth-child(odd) {
+    transform: rotate(-1.2deg) translateY(20px);
+  }
+
+  .polaroid-card:nth-child(even) {
+    transform: rotate(1.2deg) translateY(20px);
+  }
+
+  .polaroid-card.is-in:nth-child(odd) {
+    transform: rotate(-1.2deg) translateY(0);
+  }
+
+  .polaroid-card.is-in:nth-child(even) {
+    transform: rotate(1.2deg) translateY(0);
+  }
+
+  .scrapbook-toolbar {
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .atelier-toolbar-note {
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  /* Reasons single column */
+  .reasons-grid {
+    grid-template-columns: 1fr;
+    gap: 1.05rem;
+  }
+
+  .reason-card {
+    height: 214px;
+  }
+
+  /* Love Letter readability */
+  .letter-paper {
+    padding: 1.75rem 1.35rem 1.55rem;
+  }
+
+  .paper-corner {
+    width: 13px;
+    height: 13px;
+  }
+
+  .corner-tl { top: 12px; left: 12px; }
+  .corner-tr { top: 12px; right: 12px; }
+  .corner-bl { bottom: 12px; left: 12px; }
+  .corner-br { bottom: 12px; right: 12px; }
+
+  .letter-actions {
+    flex-direction: column;
+  }
+
+  .paper-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Finale controls */
+  .finale-controls {
+    flex-direction: column;
+    width: 100%;
+    max-width: 290px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .finale-controls .btn-primary,
+  .finale-controls .btn-ghost {
+    width: 100%;
+  }
+
+  /* Lightbox mobile controls */
+  .lb-nav {
+    top: auto;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .lb-nav:hover {
+    transform: scale(1.06);
+  }
+
+  .lb-prev { left: 26%; }
+  .lb-next { right: 26%; }
+
+  .lb-figure {
+    width: 94vw;
+    margin-bottom: 42px;
+  }
+
+  .lb-media {
+    max-height: 48vh;
+  }
+
+  /* Music widget: sleek symmetrical spinning vinyl icon button on mobile */
+  .music-pill {
+    padding: 6px;
+    border-radius: 50%;
+  }
+
+  .music-pill .pill-text {
+    display: none;
+  }
+
+  .music-pill .pill-disc {
+    width: 32px;
+    height: 32px;
+  }
+
+  .intro-pill-btn {
+    padding: 7px 12px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .cake-3d {
+    transform: scale(0.75) rotateX(var(--cake-rx, 6deg)) rotateY(var(--cake-ry, 0deg));
+  }
+
+  .cake-scene {
+    height: 286px;
+  }
+
+  .love-envelope {
+    width: 90vw;
+    height: 62vw;
+  }
+}
+
+/* Touch devices: suppress hover-only jitters */
+@media (hover: none) {
+  .polaroid-card:hover {
+    transform: rotate(var(--rot, 0deg)) translateY(0);
+  }
+}
+
+/* Wide desktop enhancement */
+@media (min-width: 1480px) {
+  :root {
+    --max-width: 1240px;
+  }
+}
+
+/* Short landscape viewports */
+@media (max-height: 620px) and (orientation: landscape) {
+  .chapter-hero {
+    padding-top: 84px;
+    padding-bottom: 42px;
+  }
+
+  .hero-heart-stage {
+    width: 160px;
+    height: 150px;
+  }
+
+  .intro-envelope-wrap {
+    margin: 1rem auto;
+  }
+}

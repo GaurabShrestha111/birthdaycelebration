@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#160c22" />
+  <meta name="description" content="A cinematic digital birthday universe created by Gaurab Shrestha exclusively for Saya Gurung — 31 December 2026." />
+  <title>SAYA — A Universe Made Just For You</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Editorial & Romantic Typography (graceful fallbacks if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Noto+Serif+Devanagari:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Design System, Motion & Responsive Styles -->
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/animations.css?v=8" />
+  <link rel="stylesheet" href="css/responsive.css?v=8" />
+</head>
+<body class="is-intro-active is-locked" data-lang="en">
+
+  <!-- Ambient Background Layers -->
+  <canvas id="bg-stars-canvas" aria-hidden="true"></canvas>
+  <div id="celebration-bg-layer" class="celebration-bg-layer" aria-hidden="true"></div>
+  <div id="petals-layer" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Butterflies (2-3 delicate ambient accents) -->
+  <div class="butterflies-layer" aria-hidden="true">
+    <div class="butterfly butterfly-1">
+      <svg viewBox="0 0 60 44" fill="none">
+        <path class="wing wing-l" d="M30 22C22 6 4 4 3 16C2 25 14 27 24 25C17 31 12 39 20 41C26 42 29 33 30 24Z" fill="url(#bfGradA)"/>
+        <path class="wing wing-r" d="M30 22C38 6 56 4 57 16C58 25 46 27 36 25C43 31 48 39 40 41C34 42 31 33 30 24Z" fill="url(#bfGradA)"/>
+        <defs>
+          <linearGradient id="bfGradA" x1="0" y1="0" x2="60" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fde8f1" stop-opacity="0.72"/>
+            <stop offset="0.55" stop-color="#f2b8cf" stop-opacity="0.52"/>
+            <stop offset="1" stop-color="#c9b6e4" stop-opacity="0.58"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="butterfly butterfly-2">
+      <svg viewBox="0 0 60 44" fill="none">
+        <path class="wing wing-l" d="M30 22C22 6 4 4 3 16C2 25 14 27 24 25C17 31 12 39 20 41C26 42 29 33 30 24Z" fill="url(#bfGradB)"/>
+        <path class="wing wing-r" d="M30 22C38 6 56 4 57 16C58 25 46 27 36 25C43 31 48 39 40 41C34 42 31 33 30 24Z" fill="url(#bfGradB)"/>
+        <defs>
+          <linearGradient id="bfGradB" x1="0" y1="0" x2="60" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f3dfc1" stop-opacity="0.68"/>
+            <stop offset="0.6" stop-color="#e9b9cf" stop-opacity="0.48"/>
+            <stop offset="1" stop-color="#c5b2e3" stop-opacity="0.55"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Custom Preloader -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Saya's birthday universe">
+    <div class="preloader-inner">
+      <div class="preloader-star" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 3L27.9 18.4L43 24L27.9 29.6L24 45L20.1 29.6L5 24L20.1 18.4L24 3Z" stroke="url(#plGrad)" stroke-width="1.3" fill="rgba(245,196,214,0.16)"/>
+          <defs>
+            <linearGradient id="plGrad" x1="5" y1="3" x2="43" y2="45">
+              <stop stop-color="#f8e6d1"/>
+              <stop offset="0.5" stop-color="#f5c4d6"/>
+              <stop offset="1" stop-color="#c9b6e4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="preloader-title">SAYA</p>
+      <div class="preloader-bar"><span id="preloader-fill" class="preloader-fill"></span></div>
+      <p id="preloader-text" class="preloader-text">Preparing a little universe for Saya...</p>
+    </div>
+  </div>
+
+  <!-- Cinematic Transition Veil (used when entering or replaying universe) -->
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       CINEMATIC OPENING EXPERIENCE (SCENE 1 & SCENE 2)
+       =================================================================== -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="Cinematic introduction">
+    <div class="intro-nebula" aria-hidden="true">
+      <span class="nebula-orb nebula-1"></span>
+      <span class="nebula-orb nebula-2"></span>
+      <span class="nebula-orb nebula-3"></span>
+    </div>
+
+    <!-- Top controls inside intro -->
+    <div class="intro-topbar">
+      <button type="button" id="intro-sound-btn" class="intro-pill-btn" aria-pressed="false">
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="intro-sound-label">Soft Sound: Off</span>
+      </button>
+    </div>
+
+    <!-- Scene 1: The Magical Universe -->
+    <div id="intro-scene-1" class="intro-scene intro-scene-1 is-active">
+      <div class="intro-copy">
+        <p class="intro-eyebrow">31 · 12 · 2026</p>
+        <h1 id="scene1-line1" class="intro-line">Some people make the world more beautiful...</h1>
+        <p id="scene1-line1-ne" class="intro-line-ne">कोही मान्छेले यो संसारलाई अझ सुन्दर बनाउँछन्...</p>
+        <h2 id="scene1-line2" class="intro-line intro-line-accent">And one of them is you, Saya.</h2>
+        <p id="scene1-line2-ne" class="intro-line-ne intro-line-ne-accent">र तीमध्ये एक तिमी हौ, Saya।</p>
+      </div>
+      <div class="intro-scene-controls">
+        <button type="button" id="intro-continue-btn" class="ghost-link-btn" aria-label="Continue to private unlock">
+          Continue
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Private Password Gate (shown after tapping Continue) -->
+    <div id="intro-scene-lock" class="intro-scene intro-scene-lock" aria-hidden="true">
+      <form id="intro-lock-form" class="lock-card" novalidate autocomplete="off">
+        <div class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            <circle cx="12" cy="16" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="lock-eyebrow">Private Universe</p>
+        <label for="intro-password-input" id="lock-label" class="lock-label">Your NTC number</label>
+        <div class="lock-input-wrap">
+          <input
+            type="password"
+            id="intro-password-input"
+            class="lock-input"
+            inputmode="numeric"
+            placeholder="Enter your NTC number"
+            autocomplete="off"
+            required
+          />
+          <button type="button" id="lock-toggle-vis" class="lock-eye-btn" aria-label="Show password">Show</button>
+        </div>
+        <p id="lock-error" class="lock-error" role="alert" aria-live="polite"></p>
+        <button type="submit" id="lock-submit-btn" class="btn-primary btn-glow full-width">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span id="lock-submit-label">Unlock Your Universe ♡</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Scene 2: The Invitation Envelope -->
+    <div id="intro-scene-2" class="intro-scene intro-scene-2" aria-hidden="true">
+      <p id="scene2-caption" class="intro-invite-caption">Someone made a little universe just for you.</p>
+      <p id="scene2-caption-ne" class="intro-line-ne is-visible">कसैले तिम्रो लागि एउटा सानो ब्रह्माण्ड बनाएको छ।</p>
+
+      <div id="intro-envelope-wrap" class="intro-envelope-wrap">
+        <button type="button" id="intro-envelope-btn" class="intro-envelope" aria-label="Open invitation envelope and enter your universe">
+          <span class="env-glow" aria-hidden="true"></span>
+          <span class="env-back" aria-hidden="true"></span>
+          <span class="env-letter-card" aria-hidden="true">
+            <span class="env-card-small">For Saya</span>
+            <span class="env-card-heart">♡</span>
+            <span class="env-card-date">31 Dec 2026</span>
+          </span>
+          <span class="env-front-left" aria-hidden="true"></span>
+          <span class="env-front-right" aria-hidden="true"></span>
+          <span class="env-front-bottom" aria-hidden="true"></span>
+          <span class="env-flap" aria-hidden="true"></span>
+          <span class="env-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 20.6C12 20.6 3.5 15.1 3.5 9.1C3.5 6.3 5.7 4.2 8.4 4.2C10.1 4.2 11.4 5.1 12 6.3C12.6 5.1 13.9 4.2 15.6 4.2C18.3 4.2 20.5 6.3 20.5 9.1C20.5 15.1 12 20.6 12 20.6Z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <button type="button" id="enter-universe-btn" class="btn-primary btn-glow">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span id="enter-universe-label">ENTER YOUR UNIVERSE ♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       FLOATING GLASS NAVIGATION
+       =================================================================== -->
+  <header id="site-header" class="site-header">
+    <nav class="nav-pill" aria-label="Primary chapter navigation">
+      <a href="#hero" class="nav-brand" aria-label="Back to top — Saya">
+        <span class="nav-brand-star" aria-hidden="true">✦</span>
+        <span>SAYA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#cake" data-nav="cake">Wish</a></li>
+        <li><a href="#memories" data-nav="memories">Photos</a></li>
+        <li><a href="#videos" data-nav="videos">Videos</a></li>
+        <li><a href="#smile" data-nav="smile">Smile</a></li>
+        <li><a href="#reasons" data-nav="reasons">Reasons</a></li>
+        <li><a href="#story" data-nav="story">Story</a></li>
+        <li><a href="#letter" data-nav="letter">Letter</a></li>
+        <li><a href="#finale" data-nav="finale">Surprise</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="lang-toggle-btn" class="nav-chip-btn" aria-label="Toggle Nepali companion lines" title="Switch EN / नेपाली">
+          <span class="lang-en">EN</span><span class="lang-sep">/</span><span class="lang-ne">ने</span>
+        </button>
+        <button type="button" id="header-music-btn" class="nav-icon-btn" aria-label="Open music player" title="Music Player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="nav-icon-btn mobile-only" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h12"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Chapter menu">
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="drawer-brand">✦ SAYA</span>
+        <button type="button" id="mobile-drawer-close" class="nav-icon-btn" aria-label="Close menu">✕</button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="#hero"><span>00</span> Home</a></li>
+        <li><a href="#cake"><span>01</span> Make a Wish</a></li>
+        <li><a href="#memories"><span>02</span> Photo Album</a></li>
+        <li><a href="#videos"><span>03</span> Video Reels</a></li>
+        <li><a href="#smile"><span>04</span> Your Smile</a></li>
+        <li><a href="#reasons"><span>05</span> Reasons I Love You</a></li>
+        <li><a href="#story"><span>06</span> Our Story</a></li>
+        <li><a href="#letter"><span>07</span> Love Letter</a></li>
+        <li><a href="#finale"><span>08</span> Final Surprise</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <button type="button" id="drawer-replay-btn" class="ghost-outline-btn full-width">Replay Intro Experience</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Chapter Progress Dots (Desktop) -->
+  <aside class="chapter-rail" aria-label="Story progress">
+    <a href="#hero" class="rail-dot is-active" data-rail="hero" aria-label="Home"><span class="rail-tip">Home</span></a>
+    <a href="#cake" class="rail-dot" data-rail="cake" aria-label="Make a Wish"><span class="rail-tip">The Wish</span></a>
+    <a href="#memories" class="rail-dot" data-rail="memories" aria-label="Photo Album"><span class="rail-tip">Photos</span></a>
+    <a href="#videos" class="rail-dot" data-rail="videos" aria-label="Video Reels"><span class="rail-tip">Videos</span></a>
+    <a href="#smile" class="rail-dot" data-rail="smile" aria-label="Your Smile"><span class="rail-tip">Your Smile</span></a>
+    <a href="#reasons" class="rail-dot" data-rail="reasons" aria-label="Reasons"><span class="rail-tip">Reasons</span></a>
+    <a href="#story" class="rail-dot" data-rail="story" aria-label="Our Story"><span class="rail-tip">Our Story</span></a>
+    <a href="#letter" class="rail-dot" data-rail="letter" aria-label="Love Letter"><span class="rail-tip">Love Letter</span></a>
+    <a href="#finale" class="rail-dot" data-rail="finale" aria-label="Final Surprise"><span class="rail-tip">Surprise</span></a>
+  </aside>
+
+  <!-- ===================================================================
+       MAIN STORY EXPERIENCE
+       =================================================================== -->
+  <main id="main-experience">
+
+    <!-- ---------------------------------------------------------------
+         HERO: MAIN BIRTHDAY EXPERIENCE
+         --------------------------------------------------------------- -->
+    <section id="hero" class="chapter chapter-hero" data-chapter="hero">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <span class="aurora aurora-rose"></span>
+        <span class="aurora aurora-lavender"></span>
+        <span class="aurora aurora-champagne"></span>
+        <span class="hero-vignette"></span>
+      </div>
+
+      <div class="hero-container">
+        <p id="hero-eyebrow" class="eyebrow hero-enter">31 December 2026 · For My Babe</p>
+
+        <!-- Centerpiece 3D Crystalline Heart (custom real-time WebGL-grade 3D projection canvas) -->
+        <div class="hero-heart-stage hero-enter" id="hero-heart-stage">
+          <div class="heart-halo" aria-hidden="true"></div>
+          <canvas id="heart-3d-canvas" width="560" height="560" aria-label="Interactive glowing 3D rose-quartz heart — drag to gently rotate"></canvas>
+          <span class="heart-drag-hint" aria-hidden="true">Move or drag gently</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-heading hero-enter">HAPPY BIRTHDAY, MY BEAUTIFUL SAYA</h1>
+
+        <p id="hero-subheading" class="hero-subheading hero-enter">
+          Today, the universe celebrates someone who makes my world brighter.
+        </p>
+
+        <p id="hero-nepali" class="hero-nepali hero-enter" lang="ne">
+          जन्मदिनको धेरै धेरै शुभकामना, मेरो Babe। तिम्रो मुस्कान सधैं यसरी नै चम्किरहोस्।
+        </p>
+
+        <!-- Live gentle moment indicator (dynamic countdown / Birthday Day status) -->
+        <div id="birthday-moment-pill" class="moment-pill hero-enter" aria-live="polite">
+          <span class="moment-dot" aria-hidden="true"></span>
+          <span id="birthday-moment-text">31 December 2026</span>
+        </div>
+
+        <div class="hero-actions hero-enter">
+          <a href="#cake" class="btn-primary btn-glow">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span id="hero-cta-secondary">Make a Wish</span>
+          </a>
+          <a href="#story" class="btn-ghost" id="hero-cta-primary">Begin Our Story</a>
+        </div>
+      </div>
+
+      <a href="#cake" class="scroll-cue" aria-label="Scroll to the birthday cake">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Scroll slowly</span>
+      </a>
+    </section>
+
+    <!-- Delicate Ornamental Chapter Divider -->
+    <div class="chapter-divider divider-dark" aria-hidden="true">
+      <svg viewBox="0 0 360 28" fill="none">
+        <path d="M0 14H142" stroke="url(#divL1)" stroke-width="0.9"/>
+        <path d="M218 14H360" stroke="url(#divR1)" stroke-width="0.9"/>
+        <path d="M180 4L183 11L190 14L183 17L180 24L177 17L170 14L177 11L180 4Z" stroke="#e9b8ca" stroke-width="1" fill="rgba(245,196,214,0.2)"/>
+        <circle cx="158" cy="14" r="1.8" fill="#c9b6e4" opacity="0.8"/>
+        <circle cx="202" cy="14" r="1.8" fill="#f3dfc1" opacity="0.8"/>
+        <defs>
+          <linearGradient id="divL1" x1="0" y1="0" x2="142" y2="0"><stop stop-color="transparent"/><stop offset="1" stop-color="rgba(245,196,214,0.55)"/></linearGradient>
+          <linearGradient id="divR1" x1="218" y1="0" x2="360" y2="0"><stop stop-color="rgba(201,182,228,0.55)"/><stop offset="1" stop-color="transparent"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER I: INTERACTIVE 3D BIRTHDAY CAKE
+         --------------------------------------------------------------- -->
+    <section id="cake" class="chapter chapter-cake" data-chapter="cake">
+      <div class="cake-ambient" aria-hidden="true"></div>
+      <div class="section-inner">
+        <header class="section-header reveal">
+          <p id="cake-label" class="eyebrow">Chapter I · The Wish</p>
+          <h2 id="cake-heading" class="section-title">Close Your Eyes &amp; Make a Wish</h2>
+          <p id="cake-nepali" class="section-ne" lang="ne">आँखा चिम्म गर र एउटा मीठो इच्छा माग, मेरो Babe।</p>
+        </header>
+
+        <div class="cake-stage-wrap reveal">
+          <p id="cake-prompt" class="cake-prompt">Make a wish, Babe.</p>
+
+          <!-- Interactive 3D Sculpted CSS Cake -->
+          <div class="cake-scene" id="cake-scene">
+            <div class="cake-aura" id="cake-aura" aria-hidden="true"></div>
+
+            <!-- Subtle floating cake sparkles -->
+            <div class="cake-sparkles" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="cake-3d" id="cake-3d" role="button" tabindex="0" aria-label="Birthday cake with glowing candles. Click or press Enter to blow out the candles and make a wish.">
+              <!-- Candles row -->
+              <div class="cake-candles" id="cake-candles">
+                <div class="candle candle-1">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="wick"></span>
+                  <span class="candle-body"></span>
+                </div>
+                <div class="candle candle-2">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="wick"></span>
+                  <span class="candle-body"></span>
+                </div>
+                <div class="candle candle-3 candle-center">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="wick"></span>
+                  <span class="candle-body"></span>
+                </div>
+                <div class="candle candle-4">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="wick"></span>
+                  <span class="candle-body"></span>
+                </div>
+                <div class="candle candle-5">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="wick"></span>
+                  <span class="candle-body"></span>
+                </div>
+              </div>
+
+              <!-- Top Tier (Pearl Cream) -->
+              <div class="cake-tier tier-top">
+                <div class="tier-top-face">
+                  <div class="icing-ring"></div>
+                  <div class="cake-flower cf-1" aria-hidden="true"></div>
+                  <div class="cake-flower cf-2" aria-hidden="true"></div>
+                  <div class="cake-flower cf-3" aria-hidden="true"></div>
+                </div>
+                <div class="tier-body">
+                  <div class="icing-drips drips-top">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="pearl-band"></div>
+                </div>
+              </div>
+
+              <!-- Middle Tier (Blush Rose Velvet) -->
+              <div class="cake-tier tier-mid">
+                <div class="tier-top-face">
+                  <div class="cake-flower cf-4" aria-hidden="true"></div>
+                  <div class="cake-flower cf-5" aria-hidden="true"></div>
+                </div>
+                <div class="tier-body">
+                  <div class="icing-drips drips-mid">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="pearl-band"></div>
+                  <div class="gold-ribbon"></div>
+                </div>
+              </div>
+
+              <!-- Bottom Tier (Dreamy Lavender Fondant) -->
+              <div class="cake-tier tier-bot">
+                <div class="tier-top-face"></div>
+                <div class="tier-body">
+                  <div class="icing-drips drips-bot">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="pearl-band"></div>
+                  <div class="floral-garland" aria-hidden="true">
+                    <span class="fg-bloom"></span>
+                    <span class="fg-bloom"></span>
+                    <span class="fg-bloom"></span>
+                    <span class="fg-bloom"></span>
+                    <span class="fg-bloom"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rose-gold Pedestal Plate -->
+              <div class="cake-plate" aria-hidden="true">
+                <div class="plate-surface"></div>
+                <div class="plate-rim"></div>
+                <div class="plate-shadow"></div>
+              </div>
+            </div>
+          </div>
+
+          <p id="cake-hint" class="cake-hint">Tap the cake or press the button to blow out the candles</p>
+
+          <div id="cake-wish-message" class="cake-wish-message" aria-live="polite">
+            <p class="wish-title" id="wish-title">May all your beautiful wishes come true.</p>
+            <p class="wish-sub" id="wish-sub">Every single star tonight is listening to yours.</p>
+          </div>
+
+          <div class="cake-controls">
+            <button type="button" id="cake-blow-btn" class="btn-primary btn-glow">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span id="cake-blow-label">Blow Out Candles</span>
+            </button>
+            <button type="button" id="cake-relight-btn" class="btn-ghost is-hidden">
+              <span id="cake-relight-label">Relight Candles</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER II: OUR MEMORIES — INTERACTIVE DIGITAL SCRAPBOOK
+         (Light Pearl-Blush Atelier Transition)
+         --------------------------------------------------------------- -->
+    <section id="memories" class="chapter chapter-memories" data-chapter="memories">
+      <div class="atelier-paper-texture" aria-hidden="true"></div>
+      <div class="atelier-botanical atelier-botanical-l" aria-hidden="true">
+        <svg viewBox="0 0 180 280" fill="none">
+          <path d="M20 270C46 210 74 150 112 36" stroke="#c99bb0" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M56 196C34 184 18 164 26 146C44 152 58 172 56 196Z" stroke="#c9b6e4" fill="rgba(201,182,228,0.2)"/>
+          <path d="M74 154C102 146 124 128 118 106C96 112 78 130 74 154Z" stroke="#d9a1b6" fill="rgba(245,196,214,0.22)"/>
+          <path d="M90 108C70 96 58 76 68 58C86 68 96 86 90 108Z" stroke="#c9b6e4" fill="rgba(201,182,228,0.2)"/>
+          <circle cx="114" cy="34" r="9" stroke="#d49a89" fill="rgba(245,196,214,0.28)"/>
+        </svg>
+      </div>
+      <div class="atelier-botanical atelier-botanical-r" aria-hidden="true">
+        <svg viewBox="0 0 180 280" fill="none">
+          <path d="M160 270C132 210 104 148 68 38" stroke="#c99bb0" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M124 196C146 184 162 164 154 146C136 152 122 172 124 196Z" stroke="#d9a1b6" fill="rgba(245,196,214,0.22)"/>
+          <path d="M106 154C78 146 56 128 62 106C84 112 102 130 106 154Z" stroke="#c9b6e4" fill="rgba(201,182,228,0.2)"/>
+          <circle cx="66" cy="34" r="9" stroke="#d49a89" fill="rgba(243,223,193,0.34)"/>
+        </svg>
+      </div>
+
+      <div class="section-inner">
+        <header class="section-header section-header-light reveal">
+          <p id="memories-label" class="eyebrow eyebrow-light">Chapter II · Our Memories</p>
+          <h2 id="memories-heading" class="section-title section-title-light">Every picture holds a little piece of my heart.</h2>
+          <p id="memories-subheading" class="section-sub section-sub-light">
+            A scrapbook waiting to be filled with our real photographs — add yours in <code>assets/images/</code> or preview them right here.
+          </p>
+          <p id="memories-nepali" class="section-ne section-ne-light" lang="ne">हरेक तस्बिरमा मेरो मनको एउटा सानो टुक्रा बसेको छ।</p>
+        </header>
+
+        <div class="album-controls reveal">
+          <!-- Layout Mode Switcher -->
+          <div class="album-segmented" role="group" aria-label="Choose album layout">
+            <button type="button" class="seg-btn is-active" data-gallery-view="editorial" aria-pressed="true">Editorial</button>
+            <button type="button" class="seg-btn" data-gallery-view="masonry" aria-pressed="false">Masonry</button>
+            <button type="button" class="seg-btn" data-gallery-view="scrapbook" aria-pressed="false">Scrapbook</button>
+          </div>
+
+          <!-- Orientation Filters -->
+          <div class="album-filters" role="group" aria-label="Filter photos by orientation">
+            <button type="button" class="filter-chip is-active" data-gallery-filter="all" aria-pressed="true">All <span class="filter-count">22</span></button>
+            <button type="button" class="filter-chip" data-gallery-filter="portrait" aria-pressed="false">Portraits <span class="filter-count">17</span></button>
+            <button type="button" class="filter-chip" data-gallery-filter="landscape" aria-pressed="false">Wide <span class="filter-count">4</span></button>
+            <button type="button" class="filter-chip" data-gallery-filter="square" aria-pressed="false">Square <span class="filter-count">1</span></button>
+          </div>
+        </div>
+
+        <div class="scrapbook-toolbar reveal">
+          <label class="atelier-btn" for="gallery-upload-input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Add / Replace Photos
+          </label>
+          <input type="file" id="gallery-upload-input" accept="image/*" multiple hidden />
+          <span id="gallery-count-label" class="atelier-toolbar-note">Showing 22 of 22 unique photographs</span>
+        </div>
+
+        <div id="polaroid-wall" class="album-wall view-editorial" data-view="editorial" role="list" aria-label="Saya's real photo album">
+          <!-- Populated dynamically from js/config.js by js/gallery.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER II-B: MOVING MEMORIES — DEDICATED VIDEO GALLERY
+         --------------------------------------------------------------- -->
+    <section id="videos" class="chapter chapter-videos" data-chapter="videos">
+      <div class="videos-ambient" aria-hidden="true"></div>
+      <div class="section-inner">
+        <header class="section-header reveal">
+          <p id="videos-label" class="eyebrow">Chapter II · In Motion</p>
+          <h2 id="videos-heading" class="section-title">Moving Memories</h2>
+          <p id="videos-subheading" class="section-sub">Eight real clips captured in motion — click any thumbnail to open the cinema player with full playback controls.</p>
+          <p id="videos-nepali" class="section-ne" lang="ne">चलिरहेका मीठा पलहरू — कुनै पनि भिडियोमा थिचेर हेर।</p>
+        </header>
+
+        <div id="video-gallery-grid" class="video-gallery-grid" role="list" aria-label="Saya's video gallery">
+          <!-- Populated dynamically from js/config.js by js/gallery.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER III: THE SMILE THAT MAKES ME FALL AGAIN
+         (Deep Spotlight Cinema)
+         --------------------------------------------------------------- -->
+    <section id="smile" class="chapter chapter-smile" data-chapter="smile">
+      <div id="smile-photo-bg" class="smile-photo-bg" aria-hidden="true"></div>
+      <div class="smile-spotlight" aria-hidden="true"></div>
+
+      <div class="smile-inner">
+        <p id="smile-label" class="eyebrow reveal">Chapter III · The Centre of It All</p>
+
+        <!-- Glowing Pulsing Heart -->
+        <div class="smile-heart-wrap" aria-hidden="true">
+          <span class="smile-pulse-ring ring-1"></span>
+          <span class="smile-pulse-ring ring-2"></span>
+          <div class="smile-heart-core">
+            <svg viewBox="0 0 64 60" fill="none">
+              <defs>
+                <radialGradient id="smileHeartFill" cx="42%" cy="32%" r="72%">
+                  <stop offset="0%" stop-color="#fff4f8"/>
+                  <stop offset="38%" stop-color="#f7b7d0"/>
+                  <stop offset="78%" stop-color="#c9a5e6"/>
+                  <stop offset="100%" stop-color="#9e6dbb"/>
+                </radialGradient>
+              </defs>
+              <path d="M32 54.5C32 54.5 6 38.2 6 20.6C6 12.1 12.6 5.5 20.9 5.5C25.8 5.5 29.8 8 32 11.9C34.2 8 38.2 5.5 43.1 5.5C51.4 5.5 58 12.1 58 20.6C58 38.2 32 54.5 32 54.5Z" fill="url(#smileHeartFill)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="smile-sequence" id="smile-sequence">
+          <p id="smile-line-1" class="smile-line-1">If I had to choose one thing I love most about you...</p>
+          <h2 id="smile-line-2" class="smile-line-2">IT WOULD BE YOUR SMILE.</h2>
+          <p id="smile-line-3" class="smile-line-3">Because every time I see it, I fall for you all over again.</p>
+          <p id="smile-line-ne" class="smile-line-ne" lang="ne">तिम्रो मुस्कान हरेक पटक देख्दा, म तिमीमा फेरि फेरि प्रेममा पर्छु।</p>
+        </div>
+
+        <button type="button" id="smile-replay-btn" class="ghost-link-btn smile-replay-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span id="smile-replay-label">Replay This Moment</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER IV: REASONS I LOVE YOU (Interactive 3D Flip Cards)
+         --------------------------------------------------------------- -->
+    <section id="reasons" class="chapter chapter-reasons" data-chapter="reasons">
+      <div class="reasons-glow" aria-hidden="true"></div>
+      <div class="section-inner">
+        <header class="section-header reveal">
+          <p id="reasons-label" class="eyebrow">Chapter IV · Six Quiet Truths</p>
+          <h2 id="reasons-heading" class="section-title">Reasons I Love You</h2>
+          <p id="reasons-subheading" class="section-sub">Tap each card to turn it over and read what my heart holds.</p>
+          <p id="reasons-nepali" class="section-ne" lang="ne">तिमीलाई माया गर्नुका केही मीठा कारणहरू — कार्ड थिचेर खोल।</p>
+        </header>
+
+        <div class="reasons-meta reveal">
+          <span id="reasons-counter" class="reasons-counter">0 / 6 opened</span>
+          <button type="button" id="reasons-toggle-all-btn" class="ghost-link-btn">Reveal all cards</button>
+        </div>
+
+        <div id="reasons-grid" class="reasons-grid" role="list" aria-label="Reasons I love you cards">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER V: OUR STORY — TWO YEARS TOGETHER (Light Mist Timeline)
+         --------------------------------------------------------------- -->
+    <section id="story" class="chapter chapter-story" data-chapter="story">
+      <div class="atelier-paper-texture" aria-hidden="true"></div>
+      <div class="section-inner">
+        <header class="section-header section-header-light reveal">
+          <p id="story-label" class="eyebrow eyebrow-light">Chapter V · Our Story</p>
+          <h2 id="story-heading" class="section-title section-title-light">Two Years, Countless Feelings, One Beautiful Story.</h2>
+          <p id="story-subheading" class="section-sub section-sub-light">
+            Every chapter of our story, written from my heart for you.
+          </p>
+          <p id="story-nepali" class="section-ne section-ne-light" lang="ne">करिब दुई वर्षको हाम्रो सुन्दर यात्रा — हरेक पल अविस्मरणीय।</p>
+        </header>
+
+        <div class="timeline-container" id="timeline-container">
+          <div class="timeline-spine" aria-hidden="true">
+            <span id="timeline-spine-fill" class="timeline-spine-fill"></span>
+          </div>
+          <ol id="timeline-list" class="timeline-list">
+            <!-- Populated dynamically from js/config.js -->
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER VI: THE DIGITAL LOVE LETTER
+         --------------------------------------------------------------- -->
+    <section id="letter" class="chapter chapter-letter" data-chapter="letter">
+      <div class="letter-backdrop-dim" id="letter-backdrop-dim" aria-hidden="true"></div>
+      <div class="letter-candlelight" aria-hidden="true"></div>
+
+      <div class="section-inner">
+        <header class="section-header reveal">
+          <p id="letter-label" class="eyebrow">Chapter VI · Sealed With Love</p>
+          <h2 id="letter-heading" class="section-title">A Letter Written Just For You</h2>
+          <p id="letter-subheading" class="section-sub">Break the wax seal to unfold it slowly.</p>
+          <p id="letter-nepali" class="section-ne" lang="ne">तिम्रै लागि लेखिएको एउटा सानो प्रेम पत्र।</p>
+        </header>
+
+        <div class="letter-stage reveal" id="letter-stage">
+          <!-- 3D Envelope -->
+          <div id="love-envelope-shell" class="love-envelope-shell">
+            <button type="button" id="love-envelope-btn" class="love-envelope" aria-expanded="false" aria-controls="letter-paper" aria-label="Open Gaurab's love letter envelope">
+              <span class="le-back" aria-hidden="true"></span>
+              <span class="le-inner-sheet" aria-hidden="true">
+                <span class="le-sheet-script">My dearest Saya,</span>
+              </span>
+              <span class="le-left" aria-hidden="true"></span>
+              <span class="le-right" aria-hidden="true"></span>
+              <span class="le-bottom" aria-hidden="true">
+                <span class="le-address">
+                  <span id="le-to" class="le-to">For My Dearest Saya</span>
+                  <span id="le-from" class="le-from">With love, Gaurab</span>
+                </span>
+              </span>
+              <span class="le-flap" aria-hidden="true"></span>
+              <span class="le-wax-seal" aria-hidden="true">
+                <span class="seal-ring">G ♥ S</span>
+              </span>
+            </button>
+            <p id="letter-envelope-hint" class="letter-envelope-hint">Tap the wax seal to open</p>
+          </div>
+
+          <!-- Unfolded Handwritten Stationery Paper -->
+          <article id="letter-paper" class="letter-paper" aria-hidden="true" aria-label="Love letter from Gaurab to Saya">
+            <div class="paper-grain" aria-hidden="true"></div>
+            <div class="paper-corner corner-tl" aria-hidden="true"></div>
+            <div class="paper-corner corner-tr" aria-hidden="true"></div>
+            <div class="paper-corner corner-bl" aria-hidden="true"></div>
+            <div class="paper-corner corner-br" aria-hidden="true"></div>
+
+            <div class="letter-paper-head">
+              <span class="paper-flourish" aria-hidden="true">✦</span>
+              <span id="letter-date-line" class="letter-date-line">31 December 2026</span>
+            </div>
+
+            <div class="letter-body">
+              <p id="letter-salutation" class="letter-salutation"></p>
+              <div id="letter-typed-content" class="letter-typed-content"></div>
+              <span id="letter-cursor" class="letter-cursor" aria-hidden="true"></span>
+              <div id="letter-signoff-block" class="letter-signoff-block">
+                <p id="letter-signoff" class="letter-signoff"></p>
+                <p id="letter-signature" class="letter-signature"></p>
+              </div>
+            </div>
+
+            <div class="letter-actions">
+              <button type="button" id="letter-replay-btn" class="paper-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+                <span id="letter-replay-label">Replay Writing</span>
+              </button>
+              <button type="button" id="letter-showall-btn" class="paper-btn">Read All at Once</button>
+              <button type="button" id="letter-fold-btn" class="paper-btn paper-btn-subtle">Fold Letter</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         CHAPTER VII: FINAL SURPRISE — THE MOST IMPORTANT MOMENT
+         (Dreamy Pink & Lavender Atmospheric Dawn)
+         --------------------------------------------------------------- -->
+    <section id="finale" class="chapter chapter-finale" data-chapter="finale">
+      <div class="finale-atmosphere" aria-hidden="true">
+        <span class="dawn-glow dawn-1"></span>
+        <span class="dawn-glow dawn-2"></span>
+        <span class="dawn-horizon"></span>
+      </div>
+
+      <div class="finale-inner">
+        <p id="finale-label" class="eyebrow reveal">Final Chapter · One Last Wish</p>
+
+        <!-- Glowing Finale Heart -->
+        <div class="finale-heart-stage" aria-hidden="true">
+          <div class="finale-heart-halo"></div>
+          <svg class="finale-heart-svg" viewBox="0 0 120 110" fill="none">
+            <defs>
+              <radialGradient id="finHeart" cx="40%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="32%" stop-color="#fbd0e1"/>
+                <stop offset="68%" stop-color="#df9fc2"/>
+                <stop offset="100%" stop-color="#b996dc"/>
+              </radialGradient>
+            </defs>
+            <path d="M60 99C60 99 12 69 12 36.5C12 20.8 24.4 9 39.8 9C49.2 9 56.5 13.7 60 21C63.5 13.7 70.8 9 80.2 9C95.6 9 108 20.8 108 36.5C108 69 60 99 60 99Z" fill="url(#finHeart)"/>
+          </svg>
+        </div>
+
+        <div id="finale-sequence" class="finale-sequence">
+          <p id="fin-line-1" class="fin-line fin-lead">One last thing, Babe...</p>
+          <p id="fin-line-2" class="fin-line fin-setup">If I could make one wish today...</p>
+          <h2 id="fin-line-3" class="fin-line fin-climax">I would wish to see that beautiful smile of yours, every single day.</h2>
+
+          <div id="fin-dedication" class="fin-line fin-dedication">
+            <p id="fin-grat-1">Thank you for being part of my life, Saya.</p>
+            <p id="fin-grat-2" class="fin-bday">Happy Birthday, my love.</p>
+            <p id="fin-grat-3">Forever grateful for you.</p>
+            <p id="fin-sign" class="fin-sign">— Gaurab</p>
+            <p id="fin-nepali" class="fin-nepali" lang="ne">सधैं यस्तै मुस्कुराइराख, मेरो माया। जन्मदिनको अथाह शुभकामना।</p>
+          </div>
+
+          <p id="fin-banner" class="fin-line fin-banner">THE WORLD IS MORE BEAUTIFUL WITH YOU IN IT. ♡</p>
+        </div>
+
+        <div class="finale-controls">
+          <button type="button" id="finale-celebrate-btn" class="btn-primary btn-glow">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span id="finale-celebrate-label">Light Up the Sky</span>
+          </button>
+          <button type="button" id="finale-replay-btn" class="btn-ghost">Replay This Moment</button>
+          <button type="button" id="replay-all-btn" class="ghost-link-btn">Replay From the Beginning</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Romantic Footer -->
+  <footer class="site-footer">
+    <p class="footer-line">Made with all my heart by <strong>Gaurab Shrestha</strong> for <strong>Saya Gurung</strong></p>
+    <p class="footer-meta">31 December 2026 · A Universe Made Just For You</p>
+  </footer>
+
+  <!-- ===================================================================
+       CUSTOM FLOATING MUSIC PLAYER
+       =================================================================== -->
+  <div id="music-widget" class="music-widget" aria-label="Romantic music player">
+    <div id="music-notes-layer" class="music-notes-layer" aria-hidden="true"></div>
+
+    <!-- Expanded Glassmorphic Panel -->
+    <div id="music-panel" class="music-panel" aria-hidden="true">
+      <div class="mp-header">
+        <span class="mp-eyebrow">Soundtrack</span>
+        <button type="button" id="mp-close-btn" class="mp-icon-btn" aria-label="Minimize music player">✕</button>
+      </div>
+
+      <div class="mp-now-playing">
+        <div class="mp-vinyl" id="mp-vinyl" aria-hidden="true">
+          <span class="vinyl-grooves"></span>
+          <span class="vinyl-label"><span>♡</span></span>
+          <span class="vinyl-tonearm"></span>
+        </div>
+        <div class="mp-meta">
+          <p id="mp-track-title" class="mp-title">Starlight Music Box</p>
+          <p id="mp-track-artist" class="mp-artist">Original Ambient · Built-in</p>
+          <p id="mp-status-note" class="mp-status-note">Tap play to begin gentle music.</p>
+        </div>
+      </div>
+
+      <!-- Official YouTube Embed Container (shown when a YouTube track is active) -->
+      <div id="mp-youtube-wrap" class="mp-youtube-wrap is-hidden">
+        <div id="mp-youtube-host"></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mp-progress-wrap">
+        <span id="mp-time-cur" class="mp-time">0:00</span>
+        <input type="range" id="mp-seek" class="mp-slider" min="0" max="100" value="0" aria-label="Seek track position" />
+        <span id="mp-time-dur" class="mp-time">∞</span>
+      </div>
+
+      <!-- Transport controls -->
+      <div class="mp-controls">
+        <button type="button" id="mp-prev-btn" class="mp-ctrl-btn" aria-label="Previous song">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button type="button" id="mp-play-btn" class="mp-ctrl-btn mp-play-btn" aria-label="Play music">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button type="button" id="mp-next-btn" class="mp-ctrl-btn" aria-label="Next song">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-1.5 6L6 6v12z"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div class="mp-volume-wrap">
+        <button type="button" id="mp-mute-btn" class="mp-icon-btn" aria-label="Mute or unmute volume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path class="vol-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+        <input type="range" id="mp-volume" class="mp-slider mp-vol-slider" min="0" max="1" step="0.02" value="0.65" aria-label="Music volume" />
+      </div>
+
+      <!-- Track list -->
+      <ul id="mp-tracklist" class="mp-tracklist" aria-label="Playlist"></ul>
+
+      <!-- Add custom local song -->
+      <label class="mp-upload-btn" for="mp-upload-input">
+        + Add Song (MP3 / M4A / WAV)
+      </label>
+      <input type="file" id="mp-upload-input" accept="audio/*" hidden />
+    </div>
+
+    <!-- Compact Floating Vinyl Pill -->
+    <button type="button" id="music-toggle-pill" class="music-pill" aria-expanded="false" aria-controls="music-panel" aria-label="Open music player">
+      <span class="pill-disc" id="pill-disc" aria-hidden="true"><span></span></span>
+      <span class="pill-text">
+        <span id="pill-title" class="pill-title">Music</span>
+        <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"/>
+      <path d="M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Fullscreen Gallery Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Memory viewer">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" id="lb-close" class="lb-btn lb-close" aria-label="Close fullscreen gallery">✕</button>
+    <button type="button" id="lb-prev" class="lb-btn lb-nav lb-prev" aria-label="Previous memory">‹</button>
+    <button type="button" id="lb-next" class="lb-btn lb-nav lb-next" aria-label="Next memory">›</button>
+
+    <figure class="lb-figure" id="lb-figure">
+      <div class="lb-zoom-bar" aria-label="Photo zoom controls">
+        <button type="button" id="lb-zoom-out" class="lb-zoom-btn" aria-label="Zoom out">−</button>
+        <button type="button" id="lb-zoom-reset" class="lb-zoom-btn lb-zoom-pct" aria-label="Reset zoom to 100%">100%</button>
+        <button type="button" id="lb-zoom-in" class="lb-zoom-btn" aria-label="Zoom in">+</button>
+      </div>
+      <div class="lb-media" id="lb-media"></div>
+      <figcaption class="lb-caption">
+        <span id="lb-counter" class="lb-counter">1 / 22</span>
+        <input type="text" id="lb-caption-input" class="lb-caption-input" aria-label="Edit memory caption" placeholder="Add a caption for this memory..." />
+        <p id="lb-note" class="lb-note"></p>
+        <div class="lb-meta-row">
+          <span id="lb-date" class="lb-date"></span>
+          <label class="lb-replace-btn" for="lb-replace-input">Replace this photo</label>
+          <input type="file" id="lb-replace-input" accept="image/*" hidden />
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Fullscreen Cinema Video Modal -->
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Video player">
+    <div class="lightbox-backdrop" id="vm-backdrop"></div>
+    <button type="button" id="vm-close" class="lb-btn lb-close" aria-label="Close video player">✕</button>
+    <button type="button" id="vm-prev" class="lb-btn lb-nav lb-prev" aria-label="Previous video">‹</button>
+    <button type="button" id="vm-next" class="lb-btn lb-nav lb-next" aria-label="Next video">›</button>
+
+    <div class="vm-shell">
+      <div class="vm-player-wrap">
+        <video id="vm-player" class="vm-player" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="vm-meta">
+        <div class="vm-meta-top">
+          <span id="vm-counter" class="vm-counter">1 / 8</span>
+          <span id="vm-duration" class="vm-duration"></span>
+          <button type="button" id="vm-loop-btn" class="vm-loop-btn" aria-pressed="false">Loop: Off</button>
+        </div>
+        <h3 id="vm-title" class="vm-title"></h3>
+        <p id="vm-caption" class="vm-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Classic defer scripts so the site works BOTH on http:// and double-clicked file:// -->
+  <script defer src="js/config.js?v=9"></script>
+  <script defer src="js/animations.js?v=8"></script>
+  <script defer src="js/gallery.js?v=2"></script>
+  <script defer src="js/music.js?v=5"></script>
+  <script defer src="js/interactions.js?v=9"></script>
+  <script defer src="js/main.js?v=7"></script>
+</body>
+</html>
